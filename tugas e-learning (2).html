@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Diri</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: powderblue;
+            padding: 30px;
+            color: #333;
+        }
+        h2{
+            color: #5a5a5a;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        table{
+            width: 60%;
+            margin: auto;
+            border-collapse: collapse;
+            background: #ffffffcc;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .label{
+            font-weight: bold;
+            width: 30%;
+            background: #f8f9fa;
+            color: #6b6b6b;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Data Diri dan Umur</h2>
+
+<table>
+    <tr>
+        <td class="label">Nama</td>
+        <td id="nama"></td>
+    </tr>
+    <tr>
+        <td class="label">Alamat</td>
+        <td id="alamat"></td>
+    </tr>
+    <tr>
+        <td class="label">Jurusan</td>
+        <td id="jurusan"></td>
+    </tr>
+    <tr>
+        <td class="label">Umur</td>
+        <td id="umur"></td>
+    </tr>
+    <tr>
+        <td class="label">Kategori</td>
+        <td id="kategori"></td>
+    </tr>
+</table>
+
+
+<script>
+    var nama = prompt("Masukkan Nama:");
+    var alamat = prompt("Masukkan Alamat:");
+    var jurusan = prompt("Masukkan Jurusan:");
+    var umurInput = prompt("Masukkan Umur Anda:");
+    var umur = parseInt(umurInput);
+
+    document.getElementById("nama").innerHTML = nama || "Tidak diisi";
+    document.getElementById("alamat").innerHTML = alamat || "Tidak diisi";
+    document.getElementById("jurusan").innerHTML = jurusan || "Tidak diisi";
+    document.getElementById("umur").innerHTML = umurInput || "Tidak diisi";
+    var kategori = "";
+
+    if (!isNaN(umur)) {
+        if (umur > 65) {
+            kategori = "Manula";
+        } else if (umur > 50) {
+            kategori = "Orang Tua";
+        } else if (umur > 20) {
+            kategori = "Dewasa";
+        } else if (umur > 12) {
+            kategori = "Remaja";
+        } else if (umur > 5) {
+            kategori = "Anak-Anak";
+        } else if (umur > 0) {
+            kategori = "Balita";
+        }
+    }
+
+    document.getElementById("kategori").innerHTML = kategori || "-";
+
+</script>
+
+</body>
+</html>
